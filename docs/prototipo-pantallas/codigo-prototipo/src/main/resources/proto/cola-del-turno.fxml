@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Barra del turno y tabla de la cola. La usan las tres vistas de la mesa con fx:include.
+     El controlador solo pone el ancho de cada bloque según sus minutos. -->
+<VBox spacing="8" stylesheets="@estilos.css" VBox.vgrow="ALWAYS"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="proto.ColaDelTurnoController">
+    <children>
+        <!-- Barra del turno: leyenda, bloques del plan, turno normal y horas extras, eje de horas -->
+        <VBox spacing="4">
+            <children>
+                <HBox spacing="14">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="5">
+                            <children>
+                                <Region styleClass="leyenda-cuadro, tramo-fabricacion"/>
+                                <Label styleClass="hora-eje" text="Fabricación"/>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5">
+                            <children>
+                                <Region styleClass="leyenda-cuadro, tramo-cambio"/>
+                                <Label styleClass="hora-eje" text="Cambio rápido 15 min"/>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5">
+                            <children>
+                                <Region styleClass="leyenda-cuadro, tramo-lavado"/>
+                                <Label styleClass="hora-eje" text="Lavado profundo 180 min"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+                <HBox fx:id="bloques">
+                    <children>
+                        <Label minWidth="0" styleClass="barra-tramo, tramo-cambio"/>
+                        <Label minWidth="0" styleClass="barra-tramo, tramo-fabricacion" text="P-103"/>
+                        <Label minWidth="0" styleClass="barra-tramo, tramo-lavado" text="Lavado profundo 180 min"/>
+                        <Label minWidth="0" styleClass="barra-tramo, tramo-fabricacion" text="P-101"/>
+                        <Label minWidth="0" styleClass="barra-tramo, tramo-cambio"/>
+                        <Label minWidth="0" styleClass="barra-tramo, tramo-fabricacion" text="P-104"/>
+                        <Label minWidth="0" styleClass="barra-tramo, tramo-cambio"/>
+                        <Label minWidth="0" styleClass="barra-tramo, tramo-fabricacion" text="P-102"/>
+                    </children>
+                </HBox>
+                <HBox fx:id="turno">
+                    <children>
+                        <Label maxHeight="1.7976931348623157E308" minWidth="0" styleClass="tramo-turno" text="Turno normal 08:00 a 16:00"/>
+                        <Label maxHeight="1.7976931348623157E308" minWidth="0" styleClass="tramo-extra" text="+65 min"/>
+                    </children>
+                </HBox>
+                <Pane fx:id="eje" prefHeight="16">
+                    <children>
+                        <Label styleClass="hora-eje" text="08:00"/>
+                        <Label styleClass="hora-eje" text="09:00"/>
+                        <Label styleClass="hora-eje" text="10:00"/>
+                        <Label styleClass="hora-eje" text="11:00"/>
+                        <Label styleClass="hora-eje" text="12:00"/>
+                        <Label styleClass="hora-eje" text="13:00"/>
+                        <Label styleClass="hora-eje" text="14:00"/>
+                        <Label styleClass="hora-eje" text="15:00"/>
+                        <Label styleClass="hora-eje" text="16:00"/>
+                        <Label styleClass="hora-eje" text="17:00"/>
+                    </children>
+                </Pane>
+            </children>
+        </VBox>
+
+        <TableView fx:id="tablaCola" VBox.vgrow="ALWAYS">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colPosicion" prefWidth="36" text="#">
+                    <cellValueFactory><PropertyValueFactory property="posicion"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colPedido" prefWidth="120" text="Pedido">
+                    <cellValueFactory><PropertyValueFactory property="pedido"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colProducto" prefWidth="210" text="Producto">
+                    <cellValueFactory><PropertyValueFactory property="producto"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colLotes" prefWidth="60" text="Lotes">
+                    <cellValueFactory><PropertyValueFactory property="lotes"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colLimpieza" prefWidth="190" text="Limpieza previa">
+                    <cellValueFactory><PropertyValueFactory property="limpieza"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colFabricacion" prefWidth="110" text="Min fabricación">
+                    <cellValueFactory><PropertyValueFactory property="fabricacion"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colTermina" prefWidth="80" text="Termina">
+                    <cellValueFactory><PropertyValueFactory property="termina"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colDespacho" prefWidth="120" text="Despacho">
+                    <cellValueFactory><PropertyValueFactory property="despacho"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </children>
+</VBox>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<!-- Ventana secundaria "Nuevo pedido", mostrada en el estado de error: urgente sin hora de despacho. -->
+<GridPane styleClass="formulario" stylesheets="@estilos.css"
+          xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="proto.FormularioPedidoController">
+    <columnConstraints>
+        <ColumnConstraints maxWidth="130" minWidth="130" prefWidth="130"/>
+        <ColumnConstraints maxWidth="360" minWidth="360" prefWidth="360"/>
+    </columnConstraints>
+    <children>
+        <Label text="Código" GridPane.rowIndex="0"/>
+        <TextField fx:id="codigo" text="P-108" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Producto" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="producto" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Cantidad de lotes" GridPane.rowIndex="2"/>
+        <Spinner fx:id="lotes" initialValue="2" max="99" min="1" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Fecha de entrega" GridPane.rowIndex="3"/>
+        <DatePicker fx:id="entrega" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <CheckBox fx:id="urgente" selected="true" text="Es urgente" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Hora de despacho" GridPane.rowIndex="5"/>
+        <TextField fx:id="despacho" promptText="HH:MM" styleClass="campo-error" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        <Label fx:id="errorDespacho" styleClass="mensaje-error" text="Un pedido urgente necesita la hora de despacho." GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <HBox spacing="8" GridPane.columnSpan="2" GridPane.rowIndex="7">
+            <padding>
+                <Insets top="12"/>
+            </padding>
+            <children>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="cancelar" onAction="#cerrar" text="Cancelar"/>
+                <Button fx:id="guardar" styleClass="btn-primario" text="Guardar pedido"/>
+            </children>
+        </HBox>
+    </children>
+</GridPane>

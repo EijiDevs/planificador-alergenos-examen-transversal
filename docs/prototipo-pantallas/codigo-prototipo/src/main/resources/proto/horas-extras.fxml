@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Diálogo al confirmar un plan que pasa del turno de 8 horas. "Volver a la mesa" es el botón por defecto. -->
+<VBox spacing="12" stylesheets="@estilos.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="proto.HorasExtrasController">
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20"/>
+    </padding>
+    <children>
+        <Label styleClass="titulo-panel" text="Este plan excede el turno normal por 65 minutos."/>
+        <VBox spacing="2">
+            <children>
+                <Label text="El plan dura 545 minutos y el turno es de 480. La línea terminaría a las 17:05."/>
+                <Label text="¿Desea guardarlo con horas extras?"/>
+            </children>
+        </VBox>
+        <HBox spacing="8">
+            <children>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="guardarConHorasExtras" text="Guardar con horas extras"/>
+                <Button fx:id="volverALaMesa" defaultButton="true" onAction="#cerrar" text="Volver a la mesa"/>
+            </children>
+        </HBox>
+    </children>
+</VBox>

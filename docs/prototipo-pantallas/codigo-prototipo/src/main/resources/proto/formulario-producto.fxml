@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<!-- Ventana secundaria "Nuevo producto", mostrada en el estado de error: SKU repetido. -->
+<GridPane styleClass="formulario" stylesheets="@estilos.css"
+          xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="proto.FormularioProductoController">
+    <columnConstraints>
+        <ColumnConstraints maxWidth="130" minWidth="130" prefWidth="130"/>
+        <ColumnConstraints maxWidth="360" minWidth="360" prefWidth="360"/>
+    </columnConstraints>
+    <children>
+        <Label text="SKU" GridPane.rowIndex="0"/>
+        <TextField fx:id="sku" styleClass="campo-error" text="GAL-003" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label fx:id="errorSku" styleClass="mensaje-error" text="Ya existe un producto con el SKU GAL-003." GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Nombre" GridPane.rowIndex="2"/>
+        <TextField fx:id="nombre" text="Galleta de Leche y Huevo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Minutos por lote" GridPane.rowIndex="3"/>
+        <Spinner fx:id="minutosLote" initialValue="50" max="600" min="1" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Alérgenos" GridPane.rowIndex="4"/>
+        <HBox spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <children>
+                <CheckBox fx:id="leche" minWidth="-Infinity" selected="true" text="Leche"/>
+                <CheckBox fx:id="huevo" minWidth="-Infinity" selected="true" text="Huevo"/>
+                <CheckBox fx:id="mani" minWidth="-Infinity" text="Maní"/>
+                <CheckBox fx:id="soya" minWidth="-Infinity" text="Soya"/>
+                <CheckBox fx:id="gluten" minWidth="-Infinity" text="Gluten"/>
+            </children>
+        </HBox>
+
+        <CheckBox fx:id="activo" selected="true" text="Activo" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <HBox spacing="8" GridPane.columnSpan="2" GridPane.rowIndex="6">
+            <padding>
+                <Insets top="12"/>
+            </padding>
+            <children>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="cancelar" onAction="#cerrar" text="Cancelar"/>
+                <Button fx:id="guardar" styleClass="btn-primario" text="Guardar producto"/>
+            </children>
+        </HBox>
+    </children>
+</GridPane>

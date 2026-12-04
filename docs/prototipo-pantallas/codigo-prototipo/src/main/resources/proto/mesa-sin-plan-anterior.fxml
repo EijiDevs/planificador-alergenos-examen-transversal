@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mesa del turno, variante sin plan anterior: no hay plan confirmado del día anterior,
+     así que el Planificador elige con qué producto parte la línea. El resto es igual a mesa.fxml. -->
+<VBox styleClass="contenido" stylesheets="@estilos.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="proto.MesaController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <children>
+                <Label text="Fecha de producción"/>
+                <DatePicker fx:id="fecha" prefWidth="130"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="La línea parte con"/>
+                <ComboBox fx:id="arrastre"/>
+                <Label styleClass="apagado" text="(no hay plan confirmado del 14-12-2026)"/>
+            </children>
+        </HBox>
+
+        <HBox spacing="10" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox prefWidth="300" styleClass="panel">
+                    <children>
+                        <Label styleClass="titulo-panel" text="Pedidos pendientes"/>
+                        <ListView fx:id="pendientes" VBox.vgrow="ALWAYS"/>
+                        <Button fx:id="agregarACola" maxWidth="1.7976931348623157E308" text="Agregar a la cola"/>
+                    </children>
+                </VBox>
+                <VBox styleClass="panel" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="titulo-panel" text="Cola del turno"/>
+                        <fx:include fx:id="cola" source="cola-del-turno.fxml"/>
+                        <HBox spacing="8">
+                            <children>
+                                <Button fx:id="subir" text="Subir"/>
+                                <Button fx:id="bajar" text="Bajar"/>
+                                <Button fx:id="quitarDeCola" text="Quitar de la cola"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="ordenarPorEscalera" text="Ordenar por escalera"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <!-- Franja de totales -->
+        <HBox styleClass="franja">
+            <children>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Fabricación"/>
+                        <Label styleClass="dato-valor" text="320 min"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Limpieza"/>
+                        <Label styleClass="dato-valor" text="225 min"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Total del plan"/>
+                        <Label styleClass="dato-valor" text="545 de 480 min"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="La línea termina"/>
+                        <Label styleClass="dato-valor" text="17:05"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Estado del turno"/>
+                        <Label styleClass="estado-excedido" text="Excedido por 65 min"/>
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox alignment="CENTER_RIGHT" spacing="8">
+                    <children>
+                        <Button fx:id="confirmar" onAction="#confirmarPlan" styleClass="btn-primario" text="Confirmar plan"/>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

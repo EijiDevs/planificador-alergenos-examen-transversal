@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mesa del turno, variante plan confirmado: solo lectura. La misma cola y barra, sin pedidos pendientes
+     ni botones para ordenar; solo se puede editar o eliminar el plan. -->
+<VBox styleClass="contenido" stylesheets="@estilos.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="proto.MesaController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <children>
+                <Label text="Fecha de producción"/>
+                <DatePicker fx:id="fecha" prefWidth="130"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="La línea parte con"/>
+                <Label styleClass="negrita" text="Galleta de Agua Clásica"/>
+                <Label styleClass="apagado" text="(último producto del plan del 14-12-2026)"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label styleClass="negrita" text="Plan confirmado"/>
+            </children>
+        </HBox>
+
+        <VBox styleClass="panel" VBox.vgrow="ALWAYS">
+            <children>
+                <Label styleClass="titulo-panel" text="Cola del turno"/>
+                <fx:include fx:id="cola" source="cola-del-turno.fxml"/>
+            </children>
+        </VBox>
+
+        <!-- Franja de totales -->
+        <HBox styleClass="franja">
+            <children>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Fabricación"/>
+                        <Label styleClass="dato-valor" text="320 min"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Limpieza"/>
+                        <Label styleClass="dato-valor" text="225 min"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Total del plan"/>
+                        <Label styleClass="dato-valor" text="545 de 480 min"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="La línea termina"/>
+                        <Label styleClass="dato-valor" text="17:05"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Estado del turno"/>
+                        <Label styleClass="estado-aceptado" text="Con 65 min de horas extras"/>
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox alignment="CENTER_RIGHT" spacing="8">
+                    <children>
+                        <Button fx:id="editarPlan" text="Editar plan"/>
+                        <Button fx:id="eliminarPlan" text="Eliminar plan"/>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>
