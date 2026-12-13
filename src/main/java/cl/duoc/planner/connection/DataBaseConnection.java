@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DataBaseConnection {
     private static final String URL = "jdbc:oracle:thin:@localhost:1521/XEPDB1";
     private static final String USER = "planner";
-    private static final String PASSWORD = "1qaw3edr545";
+    private static final String PASSWORD = "123456789";
 
     private DataBaseConnection() {
     }
