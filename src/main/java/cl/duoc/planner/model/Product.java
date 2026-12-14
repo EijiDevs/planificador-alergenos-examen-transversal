@@ -8,15 +8,15 @@ public class Product {
     private String name;
     private int minutesPerBatch;
     private Set<Allergen> allergens;
-    private boolean isActive;
+    private boolean active;
 
-    public Product (String sku, String name, int minutesPerBatch, Set<Allergen> allergens, boolean isActive) {
+    public Product (String sku, String name, int minutesPerBatch, Set<Allergen> allergens, boolean active) {
         this.sku = sku;
         this.name = name;
         this.minutesPerBatch = minutesPerBatch;
         this.allergens = EnumSet.noneOf(Allergen.class);
         this.allergens.addAll(allergens);
-        this.isActive = isActive;
+        this.active = active;
     }
 
     public String getSku() {
@@ -56,11 +56,11 @@ public class Product {
     }
 
     public boolean isActive() {
-        return isActive;
+        return active;
     }
 
-    public void setIsActive(boolean isActive) {
-        this.isActive = isActive;
+    public void setIsActive(boolean setActive) {
+        this.active = active;
     }
 
     @Override

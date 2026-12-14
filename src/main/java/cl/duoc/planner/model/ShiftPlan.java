@@ -13,7 +13,7 @@ public class ShiftPlan {
     public static final LocalTime SHIFT_START = LocalTime.of(8, 0);
     public static final int SHIFT_MINUTES = 480;
     private final LocalDate date;
-    private final Product startingProduct;
+    private Product startingProduct;
     private final List<Order> orders;
     public ShiftPlan (LocalDate date, Product startingProduct, List<Order> orders) {
         this.date = date;
@@ -36,6 +36,11 @@ public class ShiftPlan {
 
         return false;
     }
+
+    public void setStartingProduct(Product startingProduct) {
+        this.startingProduct = startingProduct;
+    }
+
 
     public void addOrder(Order order) {
         if (containsOrder(order.getCode())) {
