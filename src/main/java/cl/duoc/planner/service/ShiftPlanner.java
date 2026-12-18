@@ -5,6 +5,7 @@ import cl.duoc.planner.dao.OrderDAO;
 import cl.duoc.planner.dao.PersistenceException;
 import cl.duoc.planner.dao.ShiftPlanDAO;
 import cl.duoc.planner.model.Order;
+import cl.duoc.planner.model.OrderStatus;
 import cl.duoc.planner.model.PlanItem;
 import cl.duoc.planner.model.ShiftPlan;
 
@@ -72,6 +73,8 @@ public class ShiftPlanner {
         if(saved != null) {
             for (Order o : saved.getOrders()) {
                 if(!plan.containsOrder(o.getCode())) {
+                    // Taken out of the plan being edited: it is offered as pending, so it shows its LATE mark.
+                    o.setStatus(OrderStatus.PENDING);
                     available.add(o);
                 }
             }
