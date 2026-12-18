@@ -91,17 +91,17 @@
                                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
                             </columnResizePolicy>
                             <columns>
-                                <TableColumn prefWidth="32" text="#">
+                                <TableColumn prefWidth="28" text="#">
                                     <cellValueFactory><PropertyValueFactory property="position"/></cellValueFactory>
                                 </TableColumn>
-                                <TableColumn fx:id="orderColumn" prefWidth="125" text="Pedido"/>
-                                <TableColumn fx:id="productColumn" prefWidth="175" text="Producto"/>
-                                <TableColumn fx:id="allergensColumn" prefWidth="100" text="Alérgenos"/>
-                                <TableColumn fx:id="batchesColumn" prefWidth="45" text="Lotes"/>
-                                <TableColumn fx:id="cleaningColumn" prefWidth="190" text="Limpieza previa"/>
-                                <TableColumn fx:id="productionColumn" prefWidth="85" text="Fabricación"/>
-                                <TableColumn fx:id="endTimeColumn" prefWidth="65" text="Termina"/>
-                                <TableColumn fx:id="dispatchColumn" prefWidth="115" text="Despacho"/>
+                                <TableColumn fx:id="orderColumn" prefWidth="98" text="Pedido"/>
+                                <TableColumn fx:id="productColumn" prefWidth="188" text="Producto"/>
+                                <TableColumn fx:id="allergensColumn" prefWidth="90" text="Alérgenos"/>
+                                <TableColumn fx:id="batchesColumn" prefWidth="43" text="Lotes"/>
+                                <TableColumn fx:id="cleaningColumn" prefWidth="176" text="Limpieza previa"/>
+                                <TableColumn fx:id="productionColumn" prefWidth="82" text="Fabricación"/>
+                                <TableColumn fx:id="endTimeColumn" prefWidth="62" text="Termina"/>
+                                <TableColumn fx:id="dispatchColumn" prefWidth="112" text="Despacho"/>
                             </columns>
                         </TableView>
 
