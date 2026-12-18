@@ -44,7 +44,7 @@ public class ShiftPlan {
 
     public void addOrder(Order order) {
         if (containsOrder(order.getCode())) {
-            throw new BusinessRuleException("El pedido " + order.getCode() + " ya esta en la cola");
+            throw new BusinessRuleException("El pedido " + order.getCode() + " ya está en la cola");
         }
         orders.add(order);
     }

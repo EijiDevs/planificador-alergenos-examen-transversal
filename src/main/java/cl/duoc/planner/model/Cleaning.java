@@ -1,10 +1,11 @@
 package cl.duoc.planner.model;
 
+/**
+ * The cleaning the line needs between two products. Each subclass defines its minutes and name.
+ */
 public abstract class Cleaning {
-    /**@return */
     public abstract int getMinutes();
 
-    /**@return */
     public abstract String getName();
 
     public String getDescription() {
@@ -15,9 +16,10 @@ public abstract class Cleaning {
         return getName() + ", " + getMinutes() + " min";
     }
 
-    /**@param previous
-     * @param next*/
-
+    /**
+     * Same product (or a clean line): no cleaning. Next product has every allergen of the previous one: quick change.
+     * Otherwise: deep wash.
+     */
     public static Cleaning between(Product previous, Product next) {
         if(previous == null || previous.getSku().equals(next.getSku())) {
             return new NoCleaning();

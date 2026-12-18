@@ -14,17 +14,17 @@ public class Order {
     private LocalTime dispatchTime;
     private OrderStatus status;
 
-    public Order(String code, Product product, int batches, LocalDate deliveryDate, boolean urgent, LocalTime distpatchTime) {
-        this(code, product, batches, deliveryDate, urgent, distpatchTime, OrderStatus.PENDING);
+    public Order(String code, Product product, int batches, LocalDate deliveryDate, boolean urgent, LocalTime dispatchTime) {
+        this(code, product, batches, deliveryDate, urgent, dispatchTime, OrderStatus.PENDING);
     }
 
-    public Order(String code, Product product, int batches, LocalDate deliveryDate, boolean urgent, LocalTime distpatchTime, OrderStatus status) {
+    public Order(String code, Product product, int batches, LocalDate deliveryDate, boolean urgent, LocalTime dispatchTime, OrderStatus status) {
         this.code = code;
         this.product = product;
         this.deliveryDate = deliveryDate;
         this.status = status;
         setBatches(batches);
-        setUrgent(urgent, distpatchTime);
+        setUrgent(urgent, dispatchTime);
     }
 
     public int getProductionMinutes() {

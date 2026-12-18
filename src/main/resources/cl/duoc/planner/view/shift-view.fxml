@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mesa del turno. The same view shows a plan being built (pending orders and queue buttons visible)
+     and a confirmed plan (read only, with Edit and Delete); the controller shows or hides each part. -->
+<VBox styleClass="contenido" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.planner.controller.ShiftController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <children>
+                <Label text="Fecha de producción"/>
+                <DatePicker fx:id="datePicker" prefWidth="130"/>
+                <Separator orientation="VERTICAL"/>
+                <HBox fx:id="startingBox" alignment="CENTER_LEFT" spacing="10">
+                    <children>
+                        <Label text="La línea parte con"/>
+                        <Label fx:id="startingProductLabel" styleClass="negrita"/>
+                        <ComboBox fx:id="startingProductBox"/>
+                        <Label fx:id="startingNoteLabel" styleClass="apagado"/>
+                    </children>
+                </HBox>
+                <Label fx:id="messageLabel" styleClass="apagado"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="planStatusLabel" styleClass="negrita"/>
+            </children>
+        </HBox>
+
+        <HBox spacing="10" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox fx:id="pendingPanel" minWidth="330" prefWidth="330" maxWidth="330" styleClass="panel">
+                    <children>
+                        <Label styleClass="titulo-panel" text="Pedidos pendientes"/>
+                        <ListView fx:id="pendingList" VBox.vgrow="ALWAYS"/>
+                        <Button fx:id="addButton" maxWidth="1.7976931348623157E308" onAction="#addToQueue" text="Agregar a la cola"/>
+                    </children>
+                </VBox>
+                <VBox styleClass="panel" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="titulo-panel" text="Cola del turno"/>
+
+                        <!-- Shift bar: legend, plan blocks, normal shift and overtime, hour axis.
+                             The controller fills the last three from the plan. -->
+                        <VBox spacing="4">
+                            <children>
+                                <HBox spacing="14">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="5">
+                                            <children>
+                                                <Region styleClass="leyenda-cuadro, tramo-fabricacion"/>
+                                                <Label styleClass="hora-eje" text="Fabricación"/>
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5">
+                                            <children>
+                                                <Region styleClass="leyenda-cuadro, tramo-cambio"/>
+                                                <Label styleClass="hora-eje" text="Cambio rápido 15 min"/>
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="5">
+                                            <children>
+                                                <Region styleClass="leyenda-cuadro, tramo-lavado"/>
+                                                <Label styleClass="hora-eje" text="Lavado profundo 180 min"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </HBox>
+                                <HBox fx:id="planBlocks" minHeight="30"/>
+                                <HBox fx:id="shiftBlocks"/>
+                                <Pane fx:id="hourAxis" prefHeight="16"/>
+                            </children>
+                        </VBox>
+
+                        <TableView fx:id="queueTable" VBox.vgrow="ALWAYS">
+                            <placeholder>
+                                <Label styleClass="apagado" text="La cola está vacía"/>
+                            </placeholder>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                            </columnResizePolicy>
+                            <columns>
+                                <TableColumn prefWidth="32" text="#">
+                                    <cellValueFactory><PropertyValueFactory property="position"/></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="orderColumn" prefWidth="125" text="Pedido"/>
+                                <TableColumn fx:id="productColumn" prefWidth="175" text="Producto"/>
+                                <TableColumn fx:id="allergensColumn" prefWidth="100" text="Alérgenos"/>
+                                <TableColumn fx:id="batchesColumn" prefWidth="45" text="Lotes"/>
+                                <TableColumn fx:id="cleaningColumn" prefWidth="190" text="Limpieza previa"/>
+                                <TableColumn fx:id="productionColumn" prefWidth="85" text="Fabricación"/>
+                                <TableColumn fx:id="endTimeColumn" prefWidth="65" text="Termina"/>
+                                <TableColumn fx:id="dispatchColumn" prefWidth="115" text="Despacho"/>
+                            </columns>
+                        </TableView>
+
+                        <HBox fx:id="queueButtons" spacing="8">
+                            <children>
+                                <Button fx:id="moveUpButton" onAction="#moveUp" text="Subir"/>
+                                <Button fx:id="moveDownButton" onAction="#moveDown" text="Bajar"/>
+                                <Button fx:id="removeButton" onAction="#removeFromQueue" text="Quitar de la cola"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button onAction="#sortByLadder" text="Ordenar por escalera"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <!-- Totals strip -->
+        <HBox styleClass="franja">
+            <children>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Fabricación"/>
+                        <Label fx:id="productionLabel" styleClass="dato-valor"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Limpieza"/>
+                        <Label fx:id="cleaningLabel" styleClass="dato-valor"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Total del plan"/>
+                        <Label fx:id="totalLabel" styleClass="dato-valor"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="La línea termina"/>
+                        <Label fx:id="endTimeLabel" styleClass="dato-valor"/>
+                    </children>
+                </VBox>
+                <VBox spacing="2">
+                    <children>
+                        <Label styleClass="dato-etiqueta" text="Estado del turno"/>
+                        <Label fx:id="shiftStatusLabel"/>
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox alignment="CENTER_RIGHT" spacing="8">
+                    <children>
+                        <Button fx:id="confirmButton" onAction="#confirmPlan" styleClass="btn-primario" text="Confirmar plan"/>
+                        <Button fx:id="editButton" onAction="#editPlan" text="Editar plan"/>
+                        <Button fx:id="deleteButton" onAction="#deletePlan" text="Eliminar plan"/>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

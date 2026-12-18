@@ -4,8 +4,6 @@ import cl.duoc.planner.BusinessRuleException;
 import cl.duoc.planner.dao.OrderDAO;
 import cl.duoc.planner.dao.PersistenceException;
 import cl.duoc.planner.dao.ShiftPlanDAO;
-import cl.duoc.planner.dao.oracle.OrderDAOOracle;
-import cl.duoc.planner.dao.oracle.ShiftPlanDAOOracle;
 import cl.duoc.planner.model.Order;
 import cl.duoc.planner.model.PlanItem;
 import cl.duoc.planner.model.ShiftPlan;
@@ -15,10 +13,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ShiftPlanner {
-    private final ShiftPlanDAO shiftPlanDAO = new ShiftPlanDAOOracle();
-    private final OrderDAO orderDAO = new OrderDAOOracle();
+    private final ShiftPlanDAO shiftPlanDAO;
+    private final OrderDAO orderDAO;
 
-    /**@return */
+    public ShiftPlanner(ShiftPlanDAO shiftPlanDAO, OrderDAO orderDAO) {
+        this.shiftPlanDAO = shiftPlanDAO;
+        this.orderDAO = orderDAO;
+    }
+
+    /** @return the confirmed plan of that date, or null if there is none. */
+    public ShiftPlan findPlan(LocalDate date) throws PersistenceException {
+        return shiftPlanDAO.findByDate(date);
+    }
+
+    /** @return the confirmed plan of the day before, or null if there is none. */
     public ShiftPlan findPreviousDayPlan(LocalDate date) throws PersistenceException {
         return shiftPlanDAO.findByDate(date.minusDays(1));
     }
@@ -73,7 +81,7 @@ public class ShiftPlanner {
         List<String> warnings = new ArrayList<>();
 
         if(plan.isExceeded()) {
-            warnings.add("Este plan excede el turno normal por " + plan.getOvertimeMinutes() + " minutos " + "El plan dura " + plan.getTotalMinutes() + " minutos y el turno es de " + ShiftPlan.SHIFT_MINUTES + ". La linea terminaria a las " + plan.getEndTime());
+            warnings.add("Este plan excede el turno normal por " + plan.getOvertimeMinutes() + " minutos. El plan dura " + plan.getTotalMinutes() + " minutos y el turno es de " + ShiftPlan.SHIFT_MINUTES + ". La línea terminaría a las " + plan.getEndTime());
         }
 
         for (PlanItem item : plan.getItems()) {
@@ -84,8 +92,7 @@ public class ShiftPlanner {
         return warnings;
     }
 
-    /**@param warningAccepted*/
-
+    /** @param warningAccepted true when the planner already accepted the overtime or late-urgent warnings. */
     public void confirm(ShiftPlan plan, boolean warningAccepted) throws PersistenceException {
         if (plan.isEmpty()) {
             throw new BusinessRuleException("No se puede confirmar un plan vacío");
@@ -98,7 +105,7 @@ public class ShiftPlanner {
         }
 
         if(!warningAccepted && !getWarnings(plan).isEmpty()) {
-            throw new BusinessRuleException("El plan excede el turno o deja un urgente atrasado: debe confirmarse explicitamente");
+            throw new BusinessRuleException("El plan excede el turno o deja un urgente atrasado: debe confirmarse explícitamente");
         }
 
         shiftPlanDAO.save(plan);

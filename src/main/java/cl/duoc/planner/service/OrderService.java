@@ -3,15 +3,18 @@ package cl.duoc.planner.service;
 import cl.duoc.planner.BusinessRuleException;
 import cl.duoc.planner.dao.OrderDAO;
 import cl.duoc.planner.dao.PersistenceException;
-import cl.duoc.planner.dao.oracle.OrderDAOOracle;
 import cl.duoc.planner.model.Order;
 
 import java.util.List;
 
 public class OrderService {
-    private final OrderDAO orderDAO = new OrderDAOOracle();
+    private final OrderDAO orderDAO;
 
-    public List<Order> finAll() throws PersistenceException {
+    public OrderService(OrderDAO orderDAO) {
+        this.orderDAO = orderDAO;
+    }
+
+    public List<Order> findAll() throws PersistenceException {
         return orderDAO.findAll();
     }
 
@@ -55,7 +58,7 @@ public class OrderService {
         }
 
         if(!o.getProduct().isActive()) {
-            throw new BusinessRuleException("El producto " + o.getProduct().getName() + " esta desactivado");
+            throw new BusinessRuleException("El producto " + o.getProduct().getName() + " está desactivado");
         }
     }
 }

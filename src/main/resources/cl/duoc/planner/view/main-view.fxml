@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<!-- Main window: one tab per module. Each tab brings its own view with fx:include. -->
+<TabPane fx:id="tabs" prefWidth="1280" prefHeight="760" tabClosingPolicy="UNAVAILABLE" stylesheets="@styles.css"
+         xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="cl.duoc.planner.controller.MainController">
+    <tabs>
+        <Tab fx:id="shiftTab" text="Mesa del turno">
+            <content>
+                <fx:include fx:id="shiftView" source="shift-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab fx:id="orderTab" text="Pedidos">
+            <content>
+                <fx:include fx:id="orderView" source="order-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab fx:id="catalogTab" text="Catálogo">
+            <content>
+                <fx:include fx:id="catalogView" source="catalog-view.fxml"/>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>

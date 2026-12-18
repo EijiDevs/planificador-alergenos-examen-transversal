@@ -1,6 +1,6 @@
 package cl.duoc.planner.dao.oracle;
 
-import cl.duoc.planner.connection.DataBaseConnection;
+import cl.duoc.planner.connection.DatabaseConnection;
 import cl.duoc.planner.dao.PersistenceException;
 import cl.duoc.planner.dao.ProductDAO;
 import cl.duoc.planner.dao.ShiftPlanDAO;
@@ -20,9 +20,9 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
 
     @Override
     public ShiftPlan findByDate(LocalDate date) throws PersistenceException {
-        String sql = "SELECT starting_sku FROM shift_plan WHERE plan_date = ?";
+        String sql = "SELECT sku_partida FROM plan_turno WHERE fecha_plan = ?";
 
-        try(Connection con = DataBaseConnection.getConnection();
+        try(Connection con = DatabaseConnection.getConnection();
         PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setDate(1, Date.valueOf(date));
             try(ResultSet rs = ps.executeQuery()) {
@@ -30,7 +30,7 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
                     return null;
                 }
 
-                String startingSku = rs.getString("starting_sku");
+                String startingSku = rs.getString("sku_partida");
                 Product starting = (startingSku == null) ? null : productDAO.findBySku(startingSku);
 
                 return new ShiftPlan(date, starting, findOrders(con, date));
@@ -43,8 +43,8 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
 
     @Override
     public ShiftPlan findLatest() throws PersistenceException {
-        String sql = "SELECT MAX(plan_date) FROM shift_plan";
-        try (Connection con = DataBaseConnection.getConnection();
+        String sql = "SELECT MAX(fecha_plan) FROM plan_turno";
+        try (Connection con = DatabaseConnection.getConnection();
         PreparedStatement ps = con.prepareStatement(sql);
         ResultSet rs = ps.executeQuery()) {
             rs.next();
@@ -52,7 +52,7 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
 
             return (latest == null) ? null : findByDate(latest.toLocalDate());
         } catch (SQLException e) {
-            throw new PersistenceException("No se pudo obtener el ultimo plan confirmado", e);
+            throw new PersistenceException("No se pudo obtener el último plan confirmado.", e);
             
         }
     }
@@ -60,7 +60,7 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
 
     @Override
     public void save(ShiftPlan plan ) throws PersistenceException {
-        try (Connection con = DataBaseConnection.getConnection()) {
+        try (Connection con = DatabaseConnection.getConnection()) {
             con.setAutoCommit(false);
 
             try {
@@ -81,7 +81,7 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
 
     @Override
     public void delete(LocalDate date) throws PersistenceException {
-        try (Connection con = DataBaseConnection.getConnection()) {
+        try (Connection con = DatabaseConnection.getConnection()) {
             con.setAutoCommit(false);
 
             try {
@@ -99,14 +99,14 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
     }
 
     private List<Order> findOrders(Connection con, LocalDate date) throws SQLException {
-        String sql = OrderDAOOracle.BASE_SELECT + "JOIN plan_item i on i.order_code = o.code WHERE i.plan_date = ? ORDER BY i.seq_no";
+        String sql = OrderDAOOracle.BASE_SELECT + "JOIN detalle_plan d ON d.codigo_pedido = o.codigo WHERE d.fecha_plan = ? ORDER BY d.posicion";
 
         List<Order> orders = new ArrayList<>();
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setDate(1, Date.valueOf(date));
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    orders.add(OrderDAOOracle.mapOrder(rs));
+                    orders.add(OrderDAOOracle.mapOrder(con, rs));
                 }
             }
         }
@@ -115,7 +115,8 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
     }
 
     private void releaseOrders(Connection con, LocalDate date) throws SQLException {
-        String sql = "UPDATE customer_order SET status = 'PENDING' " + "WHERE code IN (SELECT order_code FROM plan_item WHERE plan_date = ?)";
+        String sql = "UPDATE pedido SET estado = 'PENDIENTE' "
+                + "WHERE codigo IN (SELECT codigo_pedido FROM detalle_plan WHERE fecha_plan = ?)";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setDate(1, Date.valueOf(date));
@@ -124,14 +125,15 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
     }
 
     private void deletePlan(Connection con, LocalDate date) throws SQLException {
-        try (PreparedStatement ps = con.prepareStatement("DELETE FROM shift_plan WHERE plan_date = ?")) {
+        try (PreparedStatement ps = con.prepareStatement("DELETE FROM plan_turno WHERE fecha_plan = ?")) {
             ps.setDate(1, Date.valueOf(date));
             ps.executeUpdate();
         }
     }
 
     private void insertPlan(Connection con, ShiftPlan plan) throws SQLException {
-        String sql = "INSERT INTO shift_plan (plan_date, starting_sku, production_minutes, cleaning_minutes, total_minutes) " + "VALUES (?,?,?,?,?)";
+        String sql = "INSERT INTO plan_turno (fecha_plan, sku_partida, minutos_produccion, minutos_limpieza) "
+                + "VALUES (?, ?, ?, ?)";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setDate(1, Date.valueOf(plan.getDate()));
@@ -143,15 +145,14 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
 
             ps.setInt(3, plan.getProductionMinutes());
             ps.setInt(4, plan.getCleaningMinutes());
-            ps.setInt(5, plan.getTotalMinutes());
             ps.executeUpdate();
         }
     }
 
     private void insertItems(Connection con, ShiftPlan plan) throws SQLException {
-        String sqlItem = "INSERT INTO plan_item (plan_date, seq_no, order_code) VALUES (?,?,?)";
+        String sqlItem = "INSERT INTO detalle_plan (fecha_plan, posicion, codigo_pedido) VALUES (?, ?, ?)";
 
-        String sqlStatus = "UPDATE customer_order SET status = 'PLANNED' WHERE code = ?";
+        String sqlStatus = "UPDATE pedido SET estado = 'PLANIFICADO' WHERE codigo = ?";
 
         try (PreparedStatement psItem = con.prepareStatement(sqlItem);
         PreparedStatement psStatus = con.prepareStatement(sqlStatus)) {
