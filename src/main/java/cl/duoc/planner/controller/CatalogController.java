@@ -1,5 +1,6 @@
 package cl.duoc.planner.controller;
 
+import cl.duoc.planner.BusinessRuleException;
 import cl.duoc.planner.dao.PersistenceException;
 import cl.duoc.planner.dao.oracle.AllergenDAOOracle;
 import cl.duoc.planner.dao.oracle.ProductDAOOracle;
@@ -17,6 +18,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -39,6 +41,7 @@ public class CatalogController {
     @FXML private TableColumn<Product, String> stateColumn;
     @FXML private Button editButton;
     @FXML private Button deactivateButton;
+    @FXML private Button deleteButton;
 
     private final CatalogService catalogService = new CatalogService(new ProductDAOOracle(), new AllergenDAOOracle());
 
@@ -83,6 +86,7 @@ public class CatalogController {
         productTable.getSelectionModel().selectedItemProperty().addListener((obs, oldProduct, selected) -> {
             editButton.setDisable(selected == null);
             deactivateButton.setDisable(selected == null || !selected.isActive());
+            deleteButton.setDisable(selected == null);
         });
     }
 
@@ -123,6 +127,34 @@ public class CatalogController {
         }
         refresh();
         selectProduct(selected.getSku());
+    }
+
+    /** Deletes the product if it has no orders; CatalogService rejects it otherwise. */
+    @FXML
+    private void onDeleteProduct() {
+        Product selected = productTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION,
+                "Se borra del catálogo junto con sus alérgenos. Un producto con pedidos no se elimina, solo se desactiva.",
+                ButtonType.YES, ButtonType.NO);
+        alert.setTitle("Eliminar producto");
+        alert.setHeaderText("¿Eliminar el producto " + selected.getSku() + " (" + selected.getName() + ")?");
+        // Enter must not delete by accident: the default button is "No".
+        ((Button) alert.getDialogPane().lookupButton(ButtonType.YES)).setDefaultButton(false);
+        ((Button) alert.getDialogPane().lookupButton(ButtonType.NO)).setDefaultButton(true);
+        if (alert.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+            return;
+        }
+
+        try {
+            catalogService.delete(selected);
+        } catch (BusinessRuleException | PersistenceException e) {
+            showError(e.getMessage());
+        }
+        refresh();
     }
 
     /** Opens the product form as a modal window; product is null for a new one. */
