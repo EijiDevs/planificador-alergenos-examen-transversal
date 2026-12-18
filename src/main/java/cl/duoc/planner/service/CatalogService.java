@@ -1,16 +1,27 @@
 package cl.duoc.planner.service;
 
 import cl.duoc.planner.BusinessRuleException;
+import cl.duoc.planner.dao.AllergenDAO;
 import cl.duoc.planner.dao.PersistenceException;
 import cl.duoc.planner.dao.ProductDAO;
-import cl.duoc.planner.dao.oracle.ProductDAOOracle;
+import cl.duoc.planner.model.Allergen;
 import cl.duoc.planner.model.Product;
 
 import java.util.List;
 import java.util.ArrayList;
 
 public class CatalogService {
-    private final ProductDAO productDAO = new ProductDAOOracle();
+    private final ProductDAO productDAO;
+    private final AllergenDAO allergenDAO;
+
+    public CatalogService(ProductDAO productDAO, AllergenDAO allergenDAO) {
+        this.productDAO = productDAO;
+        this.allergenDAO = allergenDAO;
+    }
+
+    public List<Allergen> findAllergens() throws PersistenceException {
+        return allergenDAO.findAll();
+    }
 
     public List<Product> findAll() throws PersistenceException {
         return productDAO.findAll();
@@ -55,7 +66,7 @@ public class CatalogService {
         }
 
         if(p.getName() == null || p.getName().isBlank()) {
-            throw new BusinessRuleException("El nombre del producto no debe de estar vacío");
+            throw new BusinessRuleException("El nombre del producto no puede estar vacío");
         }
     }
 
