@@ -40,7 +40,17 @@ Requiere JDK 21, Maven y una base de datos Oracle.
 
    También se puede abrir como proyecto Maven en el IDE y correr la clase `cl.duoc.planner.Launcher`.
 
-Al arrancar, la aplicación prepara la base sola: si las tablas no existen, las crea y carga los datos de ejemplo con el script `src/main/resources/database/planner.sql`. Si ya existen, no toca nada. Para partir de cero, basta con borrar las tablas y volver a abrir la aplicación.
+Al arrancar, la aplicación prepara la base sola: si las tablas no existen, corre `src/main/resources/database/schema.sql` (las tablas y el catálogo de alérgenos) y después `seed.sql` (los datos de prueba del caso). Si ya existen, no toca nada. Para partir de cero, basta con borrar las tablas y volver a abrir la aplicación.
+
+### Datos de prueba
+
+Las fechas se calculan desde el día en que se crea la base:
+
+- **Catálogo:** los productos del caso (las galletas de agua sin alérgenos, con leche, con leche y maní), más Leche y Chocolate, Avena y Huevo, y Soya desactivada.
+- **Hoy:** un plan ya confirmado que termina con Galleta de Agua Clásica (pedidos P-090 y P-091, planificados).
+- **Mañana:** los cuatro pedidos del ejemplo 4.1 del caso (P-101 a P-104, con P-103 urgente a las 11:00). Como la línea parte con la Galleta de Agua Clásica del plan de hoy, se reproducen las cifras del caso: 365 minutos ordenando a mano por escalera y 545, con 65 de horas extras, con P-103 primero.
+- **Pasado mañana:** P-105 (Avena y Huevo) y P-106 (Leche y Chocolate, urgente a las 10:00).
+- **Atrasado:** P-100, pendiente con entrega de ayer.
 
 El modelo de datos está en `docs/modelo-datos/`: el MER, el modelo relacional y el proyecto de Data Modeler.
 

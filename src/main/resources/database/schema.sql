@@ -1,5 +1,5 @@
--- Planificador de alérgenos: tablas y datos de ejemplo (Oracle).
--- La aplicación ejecuta este script sola al arrancar si las tablas no existen.
+-- Planificador de alérgenos: tablas y catálogo de alérgenos (Oracle).
+-- La aplicación ejecuta este script sola al arrancar si las tablas no existen, y después seed.sql.
 -- Cada sentencia termina en punto y coma.
 
 CREATE TABLE alergeno (
@@ -65,33 +65,9 @@ CREATE TABLE detalle_plan (
     CONSTRAINT fk_detalle_pedido FOREIGN KEY (codigo_pedido) REFERENCES pedido (codigo)
 );
 
+-- Los alérgenos que reconoce la fábrica.
 INSERT INTO alergeno VALUES (1, 'Leche');
 INSERT INTO alergeno VALUES (2, 'Huevo');
 INSERT INTO alergeno VALUES (3, 'Maní');
 INSERT INTO alergeno VALUES (4, 'Soya');
 INSERT INTO alergeno VALUES (5, 'Gluten');
-
-INSERT INTO producto VALUES ('GAL-001', 'Galleta de Agua Clásica', 60, 1);
-INSERT INTO producto VALUES ('GAL-002', 'Galleta de Agua Integral', 60, 1);
-INSERT INTO producto VALUES ('GAL-003', 'Galleta con Leche', 45, 1);
-INSERT INTO producto VALUES ('GAL-004', 'Galleta con Leche y Maní', 50, 1);
-INSERT INTO producto VALUES ('GAL-005', 'Galleta con Leche y Chocolate', 45, 1);
-INSERT INTO producto VALUES ('GAL-006', 'Galleta de Avena y Huevo', 55, 1);
-INSERT INTO producto VALUES ('GAL-007', 'Galleta de Soya', 40, 0);
-
-INSERT INTO producto_alergeno VALUES ('GAL-003', 1);
-INSERT INTO producto_alergeno VALUES ('GAL-004', 1);
-INSERT INTO producto_alergeno VALUES ('GAL-004', 3);
-INSERT INTO producto_alergeno VALUES ('GAL-005', 1);
-INSERT INTO producto_alergeno VALUES ('GAL-006', 2);
-INSERT INTO producto_alergeno VALUES ('GAL-006', 5);
-INSERT INTO producto_alergeno VALUES ('GAL-007', 4);
-
--- Los pedidos del ejemplo del caso, con entrega desde mañana para que no salgan atrasados.
-INSERT INTO pedido VALUES ('P-101', 'GAL-001', 2, TRUNC(SYSDATE) + 1, 0, NULL, 'PENDIENTE');
-INSERT INTO pedido VALUES ('P-102', 'GAL-003', 2, TRUNC(SYSDATE) + 1, 0, NULL, 'PENDIENTE');
-INSERT INTO pedido VALUES ('P-103', 'GAL-004', 1, TRUNC(SYSDATE) + 1, 1, '11:00', 'PENDIENTE');
-INSERT INTO pedido VALUES ('P-104', 'GAL-002', 1, TRUNC(SYSDATE) + 1, 0, NULL, 'PENDIENTE');
-INSERT INTO pedido VALUES ('P-105', 'GAL-001', 3, TRUNC(SYSDATE) + 2, 0, NULL, 'PENDIENTE');
-INSERT INTO pedido VALUES ('P-106', 'GAL-006', 1, TRUNC(SYSDATE) + 2, 0, NULL, 'PENDIENTE');
-INSERT INTO pedido VALUES ('P-107', 'GAL-005', 1, TRUNC(SYSDATE) + 3, 1, '10:00', 'PENDIENTE');

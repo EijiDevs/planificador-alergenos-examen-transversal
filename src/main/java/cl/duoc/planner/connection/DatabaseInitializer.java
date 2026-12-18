@@ -15,10 +15,10 @@ import java.util.List;
 
 /**
  * Prepares the database when the application starts: if the tables do not exist yet,
- * it runs database/planner.sql, which creates them and loads the sample data.
+ * it runs database/schema.sql (tables and allergen catalog) and then database/seed.sql (the case's test data).
  */
 public class DatabaseInitializer {
-    private static final String SCRIPT = "/database/planner.sql";
+    private static final String[] SCRIPTS = {"/database/schema.sql", "/database/seed.sql"};
 
     private DatabaseInitializer() {
     }
@@ -28,9 +28,11 @@ public class DatabaseInitializer {
             if (tablesExist(con)) {
                 return;
             }
-            for (String sql : readStatements()) {
-                try (Statement st = con.createStatement()) {
-                    st.execute(sql);
+            for (String script : SCRIPTS) {
+                for (String sql : readStatements(script)) {
+                    try (Statement st = con.createStatement()) {
+                        st.execute(sql);
+                    }
                 }
             }
         } catch (SQLException e) {
@@ -50,11 +52,11 @@ public class DatabaseInitializer {
     }
 
     /** Splits the script into statements: drops comment lines and cuts at each semicolon. */
-    private static List<String> readStatements() throws IOException {
+    private static List<String> readStatements(String resource) throws IOException {
         StringBuilder script = new StringBuilder();
-        try (InputStream in = DatabaseInitializer.class.getResourceAsStream(SCRIPT)) {
+        try (InputStream in = DatabaseInitializer.class.getResourceAsStream(resource)) {
             if (in == null) {
-                throw new IOException("No se encontró " + SCRIPT);
+                throw new IOException("No se encontró " + resource);
             }
             for (String line : new String(in.readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
                 if (!line.trim().startsWith("--")) {
