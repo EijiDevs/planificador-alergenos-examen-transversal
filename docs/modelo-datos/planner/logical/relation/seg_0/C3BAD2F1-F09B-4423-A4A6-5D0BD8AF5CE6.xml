@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_plan_partida" directorySegmentName="seg_0" id="C3BAD2F1-F09B-4423-A4A6-5D0BD8AF5CE6">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<sourcePk>D176B341-F5DF-43A3-9D13-02E0E84FE09F</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>abre</nameOnSource>
+<nameOnTarget>parte con</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>6E30055F-AF0C-4BEE-8DBA-5978FC291DAE</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>DB8392B2-6829-4147-90C6-5033923922AB</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

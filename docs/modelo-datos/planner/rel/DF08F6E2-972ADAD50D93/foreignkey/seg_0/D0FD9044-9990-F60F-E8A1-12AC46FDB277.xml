@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="D0FD9044-9990-F60F-E8A1-12AC46FDB277" containerWithKeyObject="6B58861F-78DA-6624-BFDA-060FAEEC6B1D" localFKIndex="9DE9DCCD-95F0-C4EC-F26E-88AC8D38847A" name="fk_detalle_plan">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>2D947CC6-1B92-4A9A-A10F-7539EFAC5494</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<referredTableLongName>PLAN_TURNO</referredTableLongName>
+<deleteRule>CASCADE</deleteRule>
+<referredTableID>70C97096-BD9F-6A57-5588-C05A8DBFDFC6</referredTableID>
+<keyObject>E0F54ABB-0351-8843-D51C-4C92A2185A7D</keyObject>
+<referredKeyID>E0F54ABB-0351-8843-D51C-4C92A2185A7D</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>fecha_plan</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

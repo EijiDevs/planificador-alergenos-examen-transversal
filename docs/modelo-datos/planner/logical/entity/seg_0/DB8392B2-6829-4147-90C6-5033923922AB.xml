@@ -1,0 +1,67 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="DB8392B2-6829-4147-90C6-5033923922AB" name="PLAN_TURNO">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<comment><![CDATA[Un plan por fecha; sku_partida vacío: la línea partió limpia]]></comment>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="fecha_plan" id="DDF91BE6-8D65-4318-BABD-84D402EBD2C2">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="sku_partida" id="AA744144-92AA-42C0-AC29-277703F4DF95">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<generatorID>C3BAD2F1-F09B-4423-A4A6-5D0BD8AF5CE6</generatorID>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>A159BB7C-A07F-4C5A-8A97-1476F975C037</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="minutos_produccion" id="404E82A3-FF8C-4017-B314-2D9980E69DFA">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,5,0</ownDataTypeParameters>
+</Attribute>
+<Attribute name="minutos_limpieza" id="E6E38458-AF49-4361-8430-619C0032BDB8">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,5,0</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="609FD083-F90B-4179-B823-68DA52A5CB3F" name="pk_plan_turno">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>DDF91BE6-8D65-4318-BABD-84D402EBD2C2</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

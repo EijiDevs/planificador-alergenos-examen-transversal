@@ -1,0 +1,68 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="313C103C-C66B-41C6-BC1A-DD5CBB0A6689" name="DETALLE_PLAN">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<comment><![CDATA[La cola del plan: un pedido está en un solo plan]]></comment>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="fecha_plan" id="55FF6C15-965E-4B3E-941F-46A9D53DDA6F">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<generatorID>2D947CC6-1B92-4A9A-A10F-7539EFAC5494</generatorID>
+<referedAttribute>DDF91BE6-8D65-4318-BABD-84D402EBD2C2</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="posicion" id="44D1358B-F823-4DDF-9804-B02A6BDC0C63">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,3,0</ownDataTypeParameters>
+</Attribute>
+<Attribute name="codigo_pedido" id="93351A6A-805C-4B94-AB1F-1531B59F8059">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<generatorID>A4863DBA-8AC3-4E57-BA4F-AF30383E3A40</generatorID>
+<referedAttribute>6807673C-14F6-46E0-BB9A-F96330D116CE</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="D2C57352-D2A6-4DC7-8B8C-6C4A8A8D3E31" name="pk_detalle_plan">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>55FF6C15-965E-4B3E-941F-46A9D53DDA6F</attributeRef>
+<attributeRef>44D1358B-F823-4DDF-9804-B02A6BDC0C63</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="D6A62715-08B0-44A4-8380-DD92E6B970B0" name="uq_detalle_pedido">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<usedAttributes>
+<attributeRef>93351A6A-805C-4B94-AB1F-1531B59F8059</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

@@ -1,0 +1,62 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E23CE6F5-7F8B-4A20-781B-B1BB568CCC7F" name="ALERGENO">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>51012BE0-BDC1-4F88-8675-1D163D7DCDF8</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_alergeno" id="0811C3C0-41C2-1DD6-B42B-D117D77D931F">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>0735E23C-8D32-4BC1-A2EE-C33D9E647D50</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,2,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre" id="4DF65D9D-3878-99CB-3AEA-0B6D835B7D29">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>29DA3A41-AAA2-4EB7-BC9F-D01C2FB88A44</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="F66BC71B-58CF-ACF7-344C-12DFDE3E31E6" name="pk_alergeno">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>FE01DEBA-B46F-4A9E-AE44-00F626D5D1F5</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0811C3C0-41C2-1DD6-B42B-D117D77D931F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="798EC842-F96C-3FB9-0EB1-88E20E691E2A" name="uq_alergeno_nombre">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>B363E496-483A-49F7-9E55-4CD767A26D92</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4DF65D9D-3878-99CB-3AEA-0B6D835B7D29"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

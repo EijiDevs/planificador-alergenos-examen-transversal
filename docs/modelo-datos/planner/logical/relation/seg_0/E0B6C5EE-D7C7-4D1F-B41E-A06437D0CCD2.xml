@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_prodaler_alergeno" directorySegmentName="seg_0" id="E0B6C5EE-D7C7-4D1F-B41E-A06437D0CCD2">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<sourcePk>FE01DEBA-B46F-4A9E-AE44-00F626D5D1F5</sourcePk>
+<identifying>true</identifying>
+<nameOnSource>presente en</nameOnSource>
+<nameOnTarget>es</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>51012BE0-BDC1-4F88-8675-1D163D7DCDF8</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4615A12E-30BB-45EF-B736-A747B6467183</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>
