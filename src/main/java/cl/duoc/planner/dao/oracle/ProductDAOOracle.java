@@ -118,6 +118,38 @@ public class ProductDAOOracle implements ProductDAO {
         }
     }
 
+    @Override
+    public boolean hasOrders(String sku) throws PersistenceException {
+        String sql = "SELECT COUNT(*) FROM pedido WHERE sku = ?";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, sku);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("No se pudo revisar si el producto " + sku + " tiene pedidos.", e);
+        }
+    }
+
+    /** Its allergens go with it: producto_alergeno has ON DELETE CASCADE. */
+    @Override
+    public void delete(String sku) throws PersistenceException {
+        String sql = "DELETE FROM producto WHERE sku = ?";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, sku);
+            if (ps.executeUpdate() != 1) {
+                throw new PersistenceException("El producto " + sku + " ya no existe.");
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("No se pudo eliminar el producto " + sku + ".", e);
+        }
+    }
+
     /** Replaces the product's allergens: deletes the old rows and inserts the current ones. */
     private void saveAllergens(Connection con, Product p) throws SQLException {
         try (PreparedStatement delete = con.prepareStatement("DELETE FROM producto_alergeno WHERE sku = ?");
