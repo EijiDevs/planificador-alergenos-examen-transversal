@@ -49,6 +49,7 @@
                 <Button onAction="#onNewProduct" styleClass="btn-primario" text="Nuevo producto"/>
                 <Button fx:id="editButton" disable="true" onAction="#onEditProduct" text="Editar"/>
                 <Button fx:id="deactivateButton" disable="true" onAction="#onDeactivateProduct" text="Desactivar"/>
+                <Button fx:id="deleteButton" disable="true" onAction="#onDeleteProduct" text="Eliminar"/>
             </children>
         </HBox>
     </children>

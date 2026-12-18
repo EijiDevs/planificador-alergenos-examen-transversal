@@ -17,4 +17,9 @@ public interface ProductDAO {
     void insert(Product product) throws PersistenceException;
 
     void update(Product product) throws PersistenceException;
+
+    /** @return true if the product has at least one order, in any status. */
+    boolean hasOrders(String sku) throws PersistenceException;
+
+    void delete(String sku) throws PersistenceException;
 }

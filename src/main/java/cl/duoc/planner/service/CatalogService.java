@@ -60,6 +60,14 @@ public class CatalogService {
         productDAO.update(p);
     }
 
+    /** A product with orders (in any status) is never deleted, only deactivated. */
+    public void delete(Product p) throws PersistenceException {
+        if (productDAO.hasOrders(p.getSku())) {
+            throw new BusinessRuleException("El producto " + p.getSku() + " tiene pedidos: no se puede eliminar, solo desactivar.");
+        }
+        productDAO.delete(p.getSku());
+    }
+
     private void validateRequired(Product p) {
         if(p.getSku() == null || p.getSku().isBlank()) {
             throw new BusinessRuleException("El SKU es obligatorio");
