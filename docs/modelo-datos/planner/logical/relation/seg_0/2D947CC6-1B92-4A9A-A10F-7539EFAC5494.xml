@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_detalle_plan" directorySegmentName="seg_0" id="2D947CC6-1B92-4A9A-A10F-7539EFAC5494">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<sourcePk>609FD083-F90B-4179-B823-68DA52A5CB3F</sourcePk>
+<identifying>true</identifying>
+<nameOnSource>ordena</nameOnSource>
+<nameOnTarget>de</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>DB8392B2-6829-4147-90C6-5033923922AB</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>313C103C-C66B-41C6-BC1A-DD5CBB0A6689</targetEntity>
+<transferable>true</transferable>
+<deleteRule>CASCADE</deleteRule>
+</Relation>

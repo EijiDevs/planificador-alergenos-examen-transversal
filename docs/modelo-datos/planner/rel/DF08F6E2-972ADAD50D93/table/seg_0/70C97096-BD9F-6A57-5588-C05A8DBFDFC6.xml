@@ -1,0 +1,92 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="70C97096-BD9F-6A57-5588-C05A8DBFDFC6" name="PLAN_TURNO">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<comment><![CDATA[Un plan por fecha; sku_partida vacío: la línea partió limpia]]></comment>
+<generatorID>DB8392B2-6829-4147-90C6-5033923922AB</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="fecha_plan" id="0FB5A4C5-0667-AB2D-F288-5E6E95407443">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>DDF91BE6-8D65-4318-BABD-84D402EBD2C2</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="sku_partida" id="BB11172D-0407-1B40-4ACA-81E5FABD01C4">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>AA744144-92AA-42C0-AC29-277703F4DF95</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="35536A55-337C-469C-EA9D-0FB0416EC785" referredColumn="DC4FD15E-83E8-4884-43F7-CD5E0676AD67"/>
+</associations>
+</Column>
+<Column name="minutos_produccion" id="006CCDF3-94AC-F8A1-534B-CB6958BDF541">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>404E82A3-FF8C-4017-B314-2D9980E69DFA</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,5,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="minutos_limpieza" id="81B9635A-DB99-9E9A-D73E-C9B006255B2B">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>E6E38458-AF49-4361-8430-619C0032BDB8</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,5,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="E0F54ABB-0351-8843-D51C-4C92A2185A7D" name="pk_plan_turno">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>609FD083-F90B-4179-B823-68DA52A5CB3F</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0FB5A4C5-0667-AB2D-F288-5E6E95407443"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3B8A4E67-B296-9DAD-08BE-93FB3EA98063" name="fk_plan_partida">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>C3BAD2F1-F09B-4423-A4A6-5D0BD8AF5CE6</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BB11172D-0407-1B40-4ACA-81E5FABD01C4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,105 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6B58861F-78DA-6624-BFDA-060FAEEC6B1D" name="DETALLE_PLAN">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<comment><![CDATA[La cola del plan: un pedido está en un solo plan]]></comment>
+<generatorID>313C103C-C66B-41C6-BC1A-DD5CBB0A6689</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="fecha_plan" id="C3853224-C194-150D-CACF-9EA9B04651B8">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>55FF6C15-965E-4B3E-941F-46A9D53DDA6F</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="D0FD9044-9990-F60F-E8A1-12AC46FDB277" referredColumn="0FB5A4C5-0667-AB2D-F288-5E6E95407443"/>
+</associations>
+</Column>
+<Column name="posicion" id="26CA313F-DF5E-ABE0-9B6A-896A60E1692C">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>44D1358B-F823-4DDF-9804-B02A6BDC0C63</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,3,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="codigo_pedido" id="88E05B4F-6BA6-D0BC-3D2B-6B2658A5356B">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>93351A6A-805C-4B94-AB1F-1531B59F8059</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="033534B8-1CF6-5158-748D-6EE60C3A3BD9" referredColumn="9336E44B-D0A3-E1FC-85CB-1D8EC839B1F2"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="EF541AE6-37C6-C1AB-5292-3ECA8F449C39" name="pk_detalle_plan">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>D2C57352-D2A6-4DC7-8B8C-6C4A8A8D3E31</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C3853224-C194-150D-CACF-9EA9B04651B8"/>
+<colUsage columnID="26CA313F-DF5E-ABE0-9B6A-896A60E1692C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="AD716ADF-D425-6134-36FE-6A688BB537D9" name="uq_detalle_pedido">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>D6A62715-08B0-44A4-8380-DD92E6B970B0</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="88E05B4F-6BA6-D0BC-3D2B-6B2658A5356B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="07AFD682-408B-2976-51DA-BFB5C0BC72D1" name="fk_detalle_pedido">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>A4863DBA-8AC3-4E57-BA4F-AF30383E3A40</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="88E05B4F-6BA6-D0BC-3D2B-6B2658A5356B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9DE9DCCD-95F0-C4EC-F26E-88AC8D38847A" name="fk_detalle_plan">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>2D947CC6-1B92-4A9A-A10F-7539EFAC5494</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C3853224-C194-150D-CACF-9EA9B04651B8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

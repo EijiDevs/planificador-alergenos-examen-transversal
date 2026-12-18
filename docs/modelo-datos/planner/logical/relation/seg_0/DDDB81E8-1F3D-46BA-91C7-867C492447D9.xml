@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_pedido_producto" directorySegmentName="seg_0" id="DDDB81E8-1F3D-46BA-91C7-867C492447D9">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<sourcePk>D176B341-F5DF-43A3-9D13-02E0E84FE09F</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>se pide en</nameOnSource>
+<nameOnTarget>de</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>6E30055F-AF0C-4BEE-8DBA-5978FC291DAE</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>EB87C1B6-089E-4D5C-AF41-5BF9DD57F59C</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

@@ -1,0 +1,159 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="4590D7A8-1A61-4C61-7D8D-618F74C0F9D0" name="PEDIDO">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>EB87C1B6-089E-4D5C-AF41-5BF9DD57F59C</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="codigo" id="9336E44B-D0A3-E1FC-85CB-1D8EC839B1F2">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>6807673C-14F6-46E0-BB9A-F96330D116CE</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="sku" id="1E6328B6-515C-EAE0-6358-519B1E8DF893">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>F546D3E5-15F8-4208-8C9B-B31881CAF62A</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="FD97D8C0-2372-1B8E-1A4A-D173EE547309" referredColumn="DC4FD15E-83E8-4884-43F7-CD5E0676AD67"/>
+</associations>
+</Column>
+<Column name="lotes" id="3CAC2A92-2925-F234-A474-B2B840E164BD">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<comment><![CDATA[Mayor que 0]]></comment>
+<generatorID>F5039ADE-5E82-4263-8AE4-38C285A3BED6</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,4,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fecha_entrega" id="FC38E37C-DC16-E52E-6BD8-93072326FD36">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>ABC78C7C-38BE-43AA-A3AA-91AE32981C87</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="urgente" id="D4357DC8-DC34-B17D-8806-930E27F5F116">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<comment><![CDATA[0 o 1]]></comment>
+<generatorID>12E6A77B-6931-4E88-88FF-C964A11F1A6F</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,1,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="hora_despacho" id="02A45924-694C-FCA4-DDAA-9EE97D4ABCF0">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<comment><![CDATA[Obligatoria si el pedido es urgente]]></comment>
+<generatorID>487D8624-EAB2-4A18-B14A-5B67C6FB9A60</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>5</dataTypeSize>
+<ownDataTypeParameters>5,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="A8179683-E24E-0068-670B-10ACF4118F84">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<comment><![CDATA[PENDIENTE o PLANIFICADO]]></comment>
+<generatorID>2405A18A-59D7-4E4B-AB46-CA792C638C63</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>12</dataTypeSize>
+<defaultValue>&apos;PENDIENTE&apos;</defaultValue>
+<ownDataTypeParameters>12,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="44F87D6B-B9A1-401F-7B1A-020529E557DF" name="pk_pedido">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>30B566B5-9827-447F-B3BA-1BA55BE37515</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9336E44B-D0A3-E1FC-85CB-1D8EC839B1F2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BD0AC8F1-D60D-59A6-33FA-3E7459CE956C" name="fk_pedido_producto">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 04:34:01 UTC</createdTime>
+<generatorID>DDDB81E8-1F3D-46BA-91C7-867C492447D9</generatorID>
+<ownerDesignName>planner</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1E6328B6-515C-EAE0-6358-519B1E8DF893"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="ck_pedido_lotes" directorySegmentName="seg_0" id="FC335138-A786-4332-BDAD-E44767075800">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<rule><![CDATA[lotes > 0]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="ck_pedido_urgente" directorySegmentName="seg_0" id="38C7C27D-AA1D-49FF-813E-A06E002575C3">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<rule><![CDATA[urgente IN (0, 1)]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="ck_pedido_despacho" directorySegmentName="seg_0" id="BFD20F04-55DE-4FF6-93FD-C06C3FC82409">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<rule><![CDATA[urgente = 0 OR hora_despacho IS NOT NULL]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="ck_pedido_estado" directorySegmentName="seg_0" id="E94A9A4B-6C6D-44BE-9381-4A571FEAB550">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<rule><![CDATA[estado IN ('PENDIENTE', 'PLANIFICADO')]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

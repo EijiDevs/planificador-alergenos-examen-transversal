@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_detalle_pedido" directorySegmentName="seg_0" id="A4863DBA-8AC3-4E57-BA4F-AF30383E3A40">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<sourcePk>30B566B5-9827-447F-B3BA-1BA55BE37515</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>planificado en</nameOnSource>
+<nameOnTarget>planifica</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>EB87C1B6-089E-4D5C-AF41-5BF9DD57F59C</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>313C103C-C66B-41C6-BC1A-DD5CBB0A6689</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

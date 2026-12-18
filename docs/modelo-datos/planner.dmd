@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="planner" id="5443275D-5A40-4ED8-8FF0-553BEB57ED91" version="3.5">
+<createdBy>Estudiante</createdBy>
+<createdTime>2026-12-18 22:00:00 UTC</createdTime>
+<ownerDesignName>planner</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>5443275D-5A40-4ED8-8FF0-553BEB57ED91</designId>
+</OSDM_Design>
