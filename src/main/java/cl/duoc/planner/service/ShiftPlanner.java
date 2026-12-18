@@ -109,5 +109,7 @@ public class ShiftPlanner {
         if(!canModify(date)) {
             throw new BusinessRuleException("Solo se puede eliminar el plan confirmado más reciente, y desde hoy en adelante");
         }
+
+        shiftPlanDAO.delete(date);
     }
 }

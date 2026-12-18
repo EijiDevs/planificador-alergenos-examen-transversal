@@ -24,7 +24,7 @@ public abstract class Cleaning {
         }
 
         if (next.getAllergens().containsAll(previous.getAllergens())) {
-            return QuickChange();
+            return new QuickChange();
         }
 
         return new DeepWash();

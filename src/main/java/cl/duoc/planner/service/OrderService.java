@@ -25,7 +25,7 @@ public class OrderService {
         }
 
         if(orderDAO.existsByCode(o.getCode())) {
-            throw new BusinessRuleException("El código del pedido es obligatorio");
+            throw new BusinessRuleException("Ya existe un pedido con el código " + o.getCode());
         }
 
         validateProduct(o);

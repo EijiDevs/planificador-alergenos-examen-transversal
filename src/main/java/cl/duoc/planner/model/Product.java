@@ -59,7 +59,7 @@ public class Product {
         return active;
     }
 
-    public void setIsActive(boolean setActive) {
+    public void setIsActive(boolean active) {
         this.active = active;
     }
 
