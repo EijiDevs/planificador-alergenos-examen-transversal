@@ -1,7 +1,6 @@
 package cl.duoc.planner.dao;
 
 import cl.duoc.planner.model.ShiftPlan;
-import javafx.css.CssParser;
 
 import java.time.LocalDate;
 

@@ -54,7 +54,7 @@ public class Order {
 
     public void setBatches(int batches) {
         if (batches <= 0){
-            throw new BusinessRuleException("Un pedido urgente necesita la hora de despacho");
+            throw new BusinessRuleException("La cantidad de lotes debe ser mayor que cero");
         }
 
         this.batches = batches;

@@ -9,7 +9,7 @@ public enum OrderStatus {
         this.label = label;
     }
 
-    public String getOrderStatus() {
+    public String getLabel() {
         return label;
     }
 }

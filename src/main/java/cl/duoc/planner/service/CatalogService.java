@@ -6,18 +6,63 @@ import cl.duoc.planner.dao.ProductDAO;
 import cl.duoc.planner.dao.oracle.ProductDAOOracle;
 import cl.duoc.planner.model.Product;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class CatalogService {
     private final ProductDAO productDAO = new ProductDAOOracle();
 
+    public List<Product> findAll() throws PersistenceException {
+        return productDAO.findAll();
+    }
+
+    public List<Product> findActive() throws PersistenceException {
+        List<Product> active = new ArrayList<>();
+
+        for (Product p: productDAO.findAll()) {
+            if(p.isActive()) {
+                active.add(p);
+            }
+        }
+
+        return active;
+    }
+
     public void add(Product p) throws PersistenceException {
-        if (productDAO.existsBySku(p.getSku())) {
+        validateRequired(p);
+        if(productDAO.existsBySku(p.getSku())) {
             throw new BusinessRuleException("Ya existe un producto con el SKU " + p.getSku());
         }
 
+        validateUniqueName(p);
+        productDAO.insert(p);
+    }
+
+    public void update(Product p) throws PersistenceException {
+        validateRequired(p);
+        validateUniqueName(p);
+        productDAO.update(p);
+    }
+
+    public void deactivate(Product p) throws PersistenceException {
+        p.setIsActive(false);
+        productDAO.update(p);
+    }
+
+    private void validateRequired(Product p) {
+        if(p.getSku() == null || p.getSku().isBlank()) {
+            throw new BusinessRuleException("El SKU es obligatorio");
+        }
+
+        if(p.getName() == null || p.getName().isBlank()) {
+            throw new BusinessRuleException("El nombre del producto no debe de estar vacío");
+        }
+    }
+
+    public void validateUniqueName(Product p) throws PersistenceException {
         if (productDAO.existsByName(p.getName(), p.getSku())) {
             throw new BusinessRuleException("Ya existe un producto con el nombre " + p.getName());
         }
-
-        productDAO.insert(p);
     }
+
 }
