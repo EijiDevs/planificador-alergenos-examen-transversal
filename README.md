@@ -21,13 +21,28 @@ Proyecto del examen final transversal de Programación Orientada a Objetos (DSY1
 
 ## Cómo correrlo
 
-Requiere JDK 21 y Maven. Desde la raíz del repositorio:
+Requiere JDK 21, Maven y una base de datos Oracle.
 
-```
-mvn javafx:run
-```
+1. **Crear el usuario de la base.** Conectado a Oracle como administrador, en la base donde se trabajará (por ejemplo `FREEPDB1` o `XEPDB1`):
 
-También se puede abrir como proyecto Maven en el IDE y correr la clase `cl.duoc.planner.Main`.
+   ```sql
+   CREATE USER planner IDENTIFIED BY "123456789" QUOTA UNLIMITED ON USERS;
+   GRANT CREATE SESSION, CREATE TABLE TO planner;
+   ```
+
+2. **Revisar los datos de conexión** en `src/main/java/cl/duoc/planner/connection/DatabaseConnection.java`: `URL`, `USER` y `PASSWORD`. Por defecto apuntan a `localhost:1521/FREEPDB1` con el usuario anterior. Si la base es otra, se cambian ahí; ninguna otra clase tiene estos datos.
+
+3. **Correr la aplicación** desde la raíz del repositorio:
+
+   ```
+   mvn javafx:run
+   ```
+
+   También se puede abrir como proyecto Maven en el IDE y correr la clase `cl.duoc.planner.Launcher`.
+
+Al arrancar, la aplicación prepara la base sola: si las tablas no existen, las crea y carga los datos de ejemplo con el script `src/main/resources/database/planner.sql`. Si ya existen, no toca nada. Para partir de cero, basta con borrar las tablas y volver a abrir la aplicación.
+
+El modelo de datos está en `docs/modelo-datos/`: el MER, el modelo relacional y el proyecto de Data Modeler.
 
 ## Convenciones
 
