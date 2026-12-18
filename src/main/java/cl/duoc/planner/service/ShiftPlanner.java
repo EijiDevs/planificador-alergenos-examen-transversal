@@ -21,6 +21,11 @@ public class ShiftPlanner {
         this.orderDAO = orderDAO;
     }
 
+    /** @return the confirmed plan of that date, or null if there is none. */
+    public ShiftPlan findPlan(LocalDate date) throws PersistenceException {
+        return shiftPlanDAO.findByDate(date);
+    }
+
     /** @return the confirmed plan of the day before, or null if there is none. */
     public ShiftPlan findPreviousDayPlan(LocalDate date) throws PersistenceException {
         return shiftPlanDAO.findByDate(date.minusDays(1));
