@@ -9,10 +9,13 @@ import cl.duoc.planner.model.PlanItem;
 import cl.duoc.planner.model.ShiftPlan;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ShiftPlanner {
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
     private final ShiftPlanDAO shiftPlanDAO;
     private final OrderDAO orderDAO;
 
@@ -43,12 +46,12 @@ public class ShiftPlanner {
         }
 
         if (shiftPlanDAO.findByDate(date) != null ) {
-            throw new BusinessRuleException("La fecha " + date + " ya tiene un plan confirmado");
+            throw new BusinessRuleException("La fecha " + date.format(DATE_FORMAT) + " ya tiene un plan confirmado");
         }
 
         ShiftPlan latest = shiftPlanDAO.findLatest();
         if (latest != null && !date.isAfter(latest.getDate())) {
-            throw new BusinessRuleException("El plan nuevo debe ser posterior al último plan confirmado (" + latest.getDate() + ")");
+            throw new BusinessRuleException("El plan nuevo debe ser posterior al último plan confirmado (" + latest.getDate().format(DATE_FORMAT) + ")");
         }
     }
 

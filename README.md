@@ -44,6 +44,30 @@ Al arrancar, la aplicación prepara la base sola: si las tablas no existen, las 
 
 El modelo de datos está en `docs/modelo-datos/`: el MER, el modelo relacional y el proyecto de Data Modeler.
 
+Si no hay conexión con la base, la aplicación lo avisa con un mensaje y sigue abierta.
+
+## Qué hace cada pestaña
+
+- **Mesa del turno**: el Planificador elige la fecha y con qué producto parte la línea (el último del plan del día anterior o, si no hay, el que él indique o línea limpia). Arma la cola con los pedidos pendientes, la ordena a mano o por escalera de alérgenos, y la aplicación recalcula en cada cambio la limpieza entre pedidos, la hora de término, si los urgentes alcanzan su despacho y si el turno se excede. Si el plan se excede o deja un urgente atrasado, pide confirmación antes de guardarlo. El plan más reciente, de hoy en adelante, se puede editar o eliminar.
+- **Pedidos**: la bandeja de pedidos con filtro en vivo por texto, estado y fecha. Se crean, editan y eliminan en una ventana aparte; un pedido planificado no se modifica.
+- **Catálogo**: los productos con sus alérgenos y filtro en vivo. Se crean y editan en una ventana aparte; en vez de eliminarse, se desactivan.
+
+## Cómo está organizado el código
+
+Patrón MVC, con servicios para las reglas del negocio y DAO para el acceso a datos. Paquete base `cl.duoc.planner`:
+
+| Paquete | Qué tiene |
+|---|---|
+| (raíz) | `Launcher` (punto de entrada) y `App` (prepara la base y abre la ventana) |
+| `model` | Las clases del negocio: `Product`, `Allergen`, `Order`, `ShiftPlan` (la cola y sus cálculos), `PlanItem` y la jerarquía `Cleaning` (`NoCleaning`, `QuickChange`, `DeepWash`) |
+| `service` | Las reglas del negocio: `CatalogService`, `OrderService` y `ShiftPlanner`. Reciben sus DAO por la interfaz |
+| `dao` | Las interfaces DAO (el contrato de acceso a datos) y `PersistenceException` |
+| `dao.oracle` | Las clases que implementan cada DAO con JDBC contra Oracle |
+| `connection` | `DatabaseConnection` (datos de conexión, abrir y cerrar) y `DatabaseInitializer` (crea las tablas si faltan) |
+| `controller` | Un controlador por vista: la ventana principal, cada pestaña, los formularios y la confirmación de horas extras |
+
+Las vistas FXML y la hoja de estilos están en `src/main/resources/cl/duoc/planner/view/`.
+
 ## Convenciones
 
 - El código va en inglés: paquetes, clases, métodos, variables y comentarios.
