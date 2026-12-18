@@ -1,52 +1,51 @@
 package cl.duoc.planner.dao.oracle;
 
-import cl.duoc.planner.connection.DataBaseConnection;
+import cl.duoc.planner.connection.DatabaseConnection;
 import cl.duoc.planner.dao.PersistenceException;
 import cl.duoc.planner.dao.ProductDAO;
 import cl.duoc.planner.model.Allergen;
 import cl.duoc.planner.model.Product;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.List;
-import java.util.Set;
 
 public class ProductDAOOracle implements ProductDAO {
+
     @Override
     public List<Product> findAll() throws PersistenceException {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT * FROM product ORDER BY sku";
+        String sql = "SELECT sku, nombre, minutos_lote, activo FROM producto ORDER BY sku";
 
-        try (Connection con = DataBaseConnection.getConnection();
+        try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-
-                while (rs.next()) {
-                    products.add(mapProducts(rs));
-
-                }
-        } catch(SQLException e) {
-            throw new PersistenceException("No se puedo obtener el catálogo de productos", e);
+            while (rs.next()) {
+                products.add(mapProduct(con, rs));
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("No se pudo obtener el catálogo de productos.", e);
         }
-            return products;
+        return products;
     }
 
     @Override
     public Product findBySku(String sku) throws PersistenceException {
-        String sql = "SELECT * FROM product WHERE sku = ?";
-        try (Connection con = DataBaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        String sql = "SELECT sku, nombre, minutos_lote, activo FROM producto WHERE sku = ?";
 
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, sku);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? mapProducts(rs) : null;
+                return rs.next() ? mapProduct(con, rs) : null;
             }
         } catch (SQLException e) {
-            throw new PersistenceException("No se pudo buscar el producto" + sku + ".", e);
+            throw new PersistenceException("No se pudo buscar el producto " + sku + ".", e);
         }
     }
-
 
     @Override
     public boolean existsBySku(String sku) throws PersistenceException {
@@ -55,34 +54,39 @@ public class ProductDAOOracle implements ProductDAO {
 
     @Override
     public boolean existsByName(String name, String ownSku) throws PersistenceException {
-        String sql = "SELECT COUNT(*) FROM product WHERE UPPER(name) = UPPER(?) AND sku <> ?";
-        try(Connection con = DataBaseConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql)) {
+        String sql = "SELECT COUNT(*) FROM producto WHERE UPPER(nombre) = UPPER(?) AND sku <> ?";
 
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, name);
             ps.setString(2, ownSku);
-            try (ResultSet rs = ps.executeQuery()){
+            try (ResultSet rs = ps.executeQuery()) {
                 rs.next();
                 return rs.getInt(1) > 0;
             }
         } catch (SQLException e) {
-            throw new PersistenceException("No se pudo validar el nombre del producto",e);
+            throw new PersistenceException("No se pudo validar el nombre del producto.", e);
         }
     }
 
     @Override
-    public void insert(Product p) throws PersistenceException{
-        String sql = "INSERT INTO product (sku, name, minutes_per_batch, active, milk, egg, peanut, soy, gluten) " + "VALUES (?,?,?,?,?,?,?,?,?)";
+    public void insert(Product p) throws PersistenceException {
+        String sql = "INSERT INTO producto (sku, nombre, minutos_lote, activo) VALUES (?, ?, ?, ?)";
 
-        try (Connection con = DataBaseConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setString(1, p.getSku());
-            ps.setString(2, p.getName());
-            ps.setInt(3,p.getMinutesPerBatch());
-            ps.setInt(4, p.isActive() ? 1 : 0);
-            setAllergens(ps, 5, p);
-            ps.executeUpdate();
+        try (Connection con = DatabaseConnection.getConnection()) {
+            con.setAutoCommit(false);
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, p.getSku());
+                ps.setString(2, p.getName());
+                ps.setInt(3, p.getMinutesPerBatch());
+                ps.setInt(4, p.isActive() ? 1 : 0);
+                ps.executeUpdate();
+                saveAllergens(con, p);
+                con.commit();
+            } catch (SQLException e) {
+                con.rollback();
+                throw e;
+            }
         } catch (SQLException e) {
             throw new PersistenceException("No se pudo registrar el producto " + p.getSku() + ".", e);
         }
@@ -90,49 +94,53 @@ public class ProductDAOOracle implements ProductDAO {
 
     @Override
     public void update(Product p) throws PersistenceException {
-        String sql = "UPDATE product SET name = ?, minutes_per_batch = ?, active = ?, " + "milk = ?, egg = ?, peanut = ?, soy = ?, gluten = ? WHERE sku = ?";
-        try (Connection con = DataBaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        String sql = "UPDATE producto SET nombre = ?, minutos_lote = ?, activo = ? WHERE sku = ?";
 
-            ps.setString(1, p.getName());
-            ps.setInt(2, p.getMinutesPerBatch());
-            ps.setInt(3, p.isActive() ? 1 : 0);
-            setAllergens(ps, 4, p);
-            ps.setString(9, p.getSku());
-            ps.executeUpdate();
+        try (Connection con = DatabaseConnection.getConnection()) {
+            con.setAutoCommit(false);
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, p.getName());
+                ps.setInt(2, p.getMinutesPerBatch());
+                ps.setInt(3, p.isActive() ? 1 : 0);
+                ps.setString(4, p.getSku());
+                if (ps.executeUpdate() != 1) {
+                    con.rollback();
+                    throw new PersistenceException("El producto " + p.getSku() + " ya no existe.");
+                }
+                saveAllergens(con, p);
+                con.commit();
+            } catch (SQLException e) {
+                con.rollback();
+                throw e;
+            }
         } catch (SQLException e) {
-            throw new PersistenceException("No se pudo actualziar el producto " + p.getSku() + ".", e);
+            throw new PersistenceException("No se pudo actualizar el producto " + p.getSku() + ".", e);
         }
-
     }
 
+    /** Replaces the product's allergens: deletes the old rows and inserts the current ones. */
+    private void saveAllergens(Connection con, Product p) throws SQLException {
+        try (PreparedStatement delete = con.prepareStatement("DELETE FROM producto_alergeno WHERE sku = ?");
+             PreparedStatement insert = con.prepareStatement("INSERT INTO producto_alergeno (sku, id_alergeno) VALUES (?, ?)")) {
+            delete.setString(1, p.getSku());
+            delete.executeUpdate();
 
-
-
-    private void setAllergens(PreparedStatement ps, int start, Product p) throws SQLException {
-        Set<Allergen> a = p.getAllergens();
-        ps.setInt(start,     a.contains(Allergen.MILK)   ? 1 : 0);
-        ps.setInt(start + 1, a.contains(Allergen.EGG)    ? 1 : 0);
-        ps.setInt(start + 2, a.contains(Allergen.PEANUT) ? 1 : 0);
-        ps.setInt(start + 3, a.contains(Allergen.SOY)    ? 1 : 0);
-        ps.setInt(start + 4, a.contains(Allergen.GLUTEN) ? 1 : 0);
+            for (Allergen a : p.getAllergens()) {
+                insert.setString(1, p.getSku());
+                insert.setInt(2, a.getId());
+                insert.executeUpdate();
+            }
+        }
     }
 
-
-    public static Product mapProducts(ResultSet rs) throws SQLException {
-        Set<Allergen> allergens = EnumSet.noneOf(Allergen.class);
-        if (rs.getInt("milk") == 1)   allergens.add(Allergen.MILK);
-        if (rs.getInt("egg") == 1)    allergens.add(Allergen.EGG);
-        if (rs.getInt("peanut") == 1) allergens.add(Allergen.PEANUT);
-        if (rs.getInt("soy") == 1)    allergens.add(Allergen.SOY);
-        if (rs.getInt("gluten") == 1) allergens.add(Allergen.GLUTEN);
-
+    /** Builds a product from a row with sku, nombre, minutos_lote and activo, and reads its allergens. */
+    static Product mapProduct(Connection con, ResultSet rs) throws SQLException {
+        String sku = rs.getString("sku");
         return new Product(
-                rs.getString("sku"),
-                rs.getString("name"),
-                rs.getInt("minutes_per_batch"),
-                allergens,
-                rs.getInt("active") == 1);
+                sku,
+                rs.getString("nombre"),
+                rs.getInt("minutos_lote"),
+                AllergenDAOOracle.findByProduct(con, sku),
+                rs.getInt("activo") == 1);
     }
-
 }

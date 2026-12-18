@@ -11,6 +11,6 @@ public class QuickChange extends Cleaning {
 
     @Override
     public String getName() {
-        return "Cambio rapido";
+        return "Cambio rápido";
     }
 }

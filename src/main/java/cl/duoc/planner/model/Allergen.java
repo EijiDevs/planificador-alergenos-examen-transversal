@@ -1,12 +1,39 @@
 package cl.duoc.planner.model;
 
-public enum Allergen {
-    MILK("Leche"), EGG("Huevo"), PEANUT("Maní"), SOY("Soya"), GLUTEN("Gluten");
+import java.util.Objects;
 
-    private final String label;
-    Allergen(String label) {
-        this.label = label;
+/**
+ * An allergen from the plant's catalog (alergeno table). Two allergens are equal when they share the id.
+ */
+public class Allergen {
+    private final int id;
+    private final String name;
+
+    public Allergen(int id, String name) {
+        this.id = id;
+        this.name = name;
     }
 
-    public String getLabel() {return label ;}
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        return other instanceof Allergen allergen && allergen.id == id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

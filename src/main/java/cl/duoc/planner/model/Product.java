@@ -1,6 +1,6 @@
 package cl.duoc.planner.model;
 
-import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.Set;
 
 public class Product {
@@ -14,8 +14,7 @@ public class Product {
         this.sku = sku;
         this.name = name;
         this.minutesPerBatch = minutesPerBatch;
-        this.allergens = EnumSet.noneOf(Allergen.class);
-        this.allergens.addAll(allergens);
+        this.allergens = new HashSet<>(allergens);
         this.active = active;
     }
 
@@ -41,7 +40,7 @@ public class Product {
 
     public void setMinutesPerBatch(int minutesPerBatch) {
         if (minutesPerBatch <= 0) {
-            throw new IllegalArgumentException("Los minutos por lote deben de ser mayores que cero");
+            throw new IllegalArgumentException("Los minutos por lote deben ser mayores que cero");
         }
         this.minutesPerBatch = minutesPerBatch;
     }
