@@ -481,6 +481,9 @@ public class ShiftController {
                 "Sus pedidos vuelven a quedar pendientes.", ButtonType.YES, ButtonType.NO);
         alert.setTitle("Eliminar plan");
         alert.setHeaderText("¿Eliminar el plan del " + plan.getDate().format(DATE_FORMAT) + "?");
+        // Enter must not delete by accident: the default button is "No".
+        ((Button) alert.getDialogPane().lookupButton(ButtonType.YES)).setDefaultButton(false);
+        ((Button) alert.getDialogPane().lookupButton(ButtonType.NO)).setDefaultButton(true);
         if (alert.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
             return;
         }

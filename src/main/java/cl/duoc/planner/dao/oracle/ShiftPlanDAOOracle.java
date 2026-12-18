@@ -11,10 +11,12 @@ import cl.duoc.planner.model.ShiftPlan;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ShiftPlanDAOOracle implements ShiftPlanDAO {
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     private final ProductDAO productDAO = new ProductDAOOracle();
 
@@ -37,7 +39,7 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
             }
 
         } catch (SQLException e) {
-            throw new PersistenceException("No se pudo obtener el plan del " + date, e);
+            throw new PersistenceException("No se pudo obtener el plan del " + date.format(DATE_FORMAT) + ".", e);
         }
     }
 
@@ -75,7 +77,7 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
                 throw e;
             }
         } catch (SQLException e) {
-            throw new PersistenceException("No se pudo confirmar el plan del " + plan.getDate(), e);
+            throw new PersistenceException("No se pudo confirmar el plan del " + plan.getDate().format(DATE_FORMAT) + ".", e);
         }
     }
 
@@ -93,7 +95,7 @@ public class ShiftPlanDAOOracle implements ShiftPlanDAO {
                 throw e;
             }
         } catch (SQLException e) {
-            throw new PersistenceException("No se pudo eliminar el plan del " + date, e);
+            throw new PersistenceException("No se pudo eliminar el plan del " + date.format(DATE_FORMAT) + ".", e);
 
         }
     }
