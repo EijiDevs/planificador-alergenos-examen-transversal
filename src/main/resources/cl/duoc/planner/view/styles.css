@@ -1,0 +1,95 @@
+/* Paleta: grises neutros, un azul para la acción principal y rojo solo para lo que cuesta
+   (lavado profundo, camión que no alcanza, turno excedido). La barra del turno suma dos colores más. */
+.root {
+    -fx-font-size: 13px;
+    -fx-background-color: #f3f4f6;
+    -texto: #1f2328;
+    -apagado: #5b6470;
+    -borde: #d9dce1;
+    -azul: #1f4e79;
+    -rojo: #b42318;
+    -verde: #1a7f37;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-padding: 4 14 4 14;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-font-weight: bold;
+}
+
+.contenido { -fx-padding: 12; -fx-spacing: 10; }
+
+.panel {
+    -fx-background-color: white;
+    -fx-border-color: -borde;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10;
+    -fx-spacing: 8;
+}
+.titulo-panel { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -texto; }
+.apagado { -fx-text-fill: -apagado; }
+.negrita { -fx-font-weight: bold; }
+
+.btn-primario {
+    -fx-background-color: -azul;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    /* Same vertical padding and insets as Modena's .button, so it matches the height of its neighbors. */
+    -fx-padding: 0.333333em 1.25em 0.333333em 1.25em;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+}
+.btn-primario:hover { -fx-background-color: derive(-azul, 15%); }
+
+/* Tablas: filas un poco más altas que Modena para leer con calma. */
+.table-view .table-row-cell { -fx-cell-size: 30px; }
+.table-view .column-header .label { -fx-font-weight: bold; -fx-text-fill: -texto; }
+
+.texto-rojo { -fx-text-fill: -rojo; -fx-font-weight: bold; }
+.texto-verde { -fx-text-fill: -verde; -fx-font-weight: bold; }
+.marca-urgente {
+    -fx-text-fill: -rojo;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* Barra del turno */
+.barra-tramo {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-height: 30px;
+    -fx-border-color: white;
+    -fx-border-width: 0 1 0 0;
+}
+.tramo-fabricacion { -fx-background-color: #2f5d8a; }
+.tramo-cambio { -fx-background-color: #a66a00; }
+.tramo-lavado { -fx-background-color: -rojo; }
+.tramo-turno { -fx-background-color: #e3e5e8; -fx-text-fill: -apagado; -fx-font-size: 11px; -fx-padding: 0 4 0 4; }
+.tramo-extra { -fx-background-color: #f8d7d3; -fx-text-fill: -rojo; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 0 4 0 4; }
+.hora-eje { -fx-text-fill: -apagado; -fx-font-size: 11px; }
+.leyenda-cuadro { -fx-min-width: 10px; -fx-min-height: 10px; -fx-max-width: 10px; -fx-max-height: 10px; }
+
+/* Franja de totales de la mesa */
+.franja {
+    -fx-background-color: white;
+    -fx-border-color: -borde;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12 8 12;
+    -fx-spacing: 24;
+    -fx-alignment: center-left;
+}
+.dato-etiqueta { -fx-text-fill: -apagado; -fx-font-size: 11px; }
+.dato-valor { -fx-text-fill: -texto; -fx-font-size: 18px; -fx-font-weight: bold; }
+.estado-excedido { -fx-text-fill: -rojo; -fx-font-size: 16px; -fx-font-weight: bold; }
+.estado-aceptado { -fx-text-fill: -apagado; -fx-font-size: 16px; -fx-font-weight: bold; }
+.estado-ok { -fx-text-fill: -verde; -fx-font-size: 16px; -fx-font-weight: bold; }
+
+/* Formularios */
+.formulario { -fx-padding: 16; -fx-hgap: 12; -fx-vgap: 6; }
+.campo-error { -fx-border-color: -rojo; -fx-border-radius: 3; }
+.mensaje-error { -fx-text-fill: -rojo; -fx-font-size: 12px; }
